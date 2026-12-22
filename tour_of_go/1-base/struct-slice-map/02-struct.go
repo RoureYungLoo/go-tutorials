@@ -36,10 +36,11 @@ func go_struct() {
 	s1 = Student{name: "zhangsan", gender: true}
 	fmt.Println(s1)
 	var (
-		s2 = Student{"lisi", 23, false}
+		s2 = Student{"lisi", 23, false} // 其余隐式赋值
 		s3 = Student{age: 21}
 		p1 = &Student{gender: true}
 	)
 	fmt.Println(s2, s3, p1)
+	println("ok")
 
 }

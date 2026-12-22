@@ -24,7 +24,7 @@ import (
 */
 func main() {
 	// fmt.Println("My favorite number is", rand.Intn(10))
-	// // fmt.Printf("Now you have %g problems.\n", math.Sqrt(7))
+	// fmt.Printf("Now you have %g problems.\n", math.Sqrt(7))
 	// fmt.Println(math.Pi)
 
 	// fmt.Println(func1(1, 2, 3))
@@ -52,6 +52,8 @@ func main() {
 
 	// test_flow_control()
 
+	go_func()
+
 }
 
 /*
@@ -70,7 +72,7 @@ func swap(x, y string) (string, string) {
 }
 
 /* 命名返回值
-Go 的返回值可被命名，它们会被视作定义在函数顶部的变量。
+Go 的返回值可被命名，它们会被视作定义在 [函数顶部的变量]。
 返回值的名称应当具有一定的意义，它可以作为文档使用。
 没有参数的 return 语句返回已命名的返回值。也就是 直接 返回。
 直接返回语句应当仅用在下面这样的短函数中。在长的函数中它们会影响代码的可读性。
@@ -85,7 +87,7 @@ func split(sum int) (x, y int) {
 // 变量
 /*
 var 语句用于声明一个变量列表，跟函数的参数列表一样，类型在最后。
-就像在这个例子中看到的一样，var 语句可以出现在包或函数级别。
+就像在这个例子中看到的一样，var 语句可以出现在 [包] 或 [函数] 级别。
 */
 // var c, python, java bool
 var c, python, java = true, false, "no!"
@@ -98,7 +100,7 @@ func var_test() {
 //
 /* 短变量声明
 在函数中，简洁赋值语句 := 可在类型明确的地方代替 var 声明。
-函数外的每个语句都必须以关键字开始（var, func 等等），因此 【:=】结构【不能在函数外使用】 */
+[函数外的每个语句都必须以关键字开始]（var, func 等等），因此 【:=】结构【不能在函数外使用】 */
 func shor_var_test() {
 	age := 23
 	c, java, python := "c", "java", "python"
@@ -140,7 +142,8 @@ func test_zero_value() {
 	var s string
 	var arr [5]int
 	var mapp map[string]int
-	fmt.Printf("%v %v %v %q %v %v", i, f, b, s, arr, mapp)
+	var nmap [3]map[string]string
+	fmt.Printf("%v %v %v %q %v %v %v", i, f, b, s, arr, mapp, nmap)
 }
 
 // 类型转换 表达式 T(v) 将值 v 转换为类型 T
@@ -149,15 +152,19 @@ func test_type_cast() {
 	var f float64 = math.Sqrt(float64(x*x + y*y))
 	var z uint = uint(f)
 	fmt.Println(x, x, z)
+	fmt.Printf("%T %T %T", x, f, z)
 }
 
 // 类型推导 声明一个变量而不指定其类型,变量的类型由右值推导得出
 func test_auto_infer() {
-	// v := 4.3 + 3i
-	// v := make(chan int)
-	// v := make(map[int]string)
-	v := test_type_cast
-	fmt.Printf("%v 的类型是 %T\n", v, v)
+	v1 := 4.3 + 3i
+	v2 := make(chan int)
+	v3 := make(map[int]string)
+	v4 := test_type_cast
+	fmt.Printf("%v 的类型是 %T\n", v1, v1)
+	fmt.Printf("%v 的类型是 %T\n", v2, v2)
+	fmt.Printf("%v 的类型是 %T\n", v3, v3)
+	fmt.Printf("%p 的类型是 %T\n", v4, v4)
 }
 
 // 常量 常量可以是字符、字符串、布尔值或数值;常量不能用 := 语法声明
@@ -166,7 +173,9 @@ const H = "你好 "
 const W = " 世界！"
 
 func test_const() {
+	const OK = 200
 	fmt.Println(H + W)
+	fmt.Println(OK)
 }
 
 // 数值常量
